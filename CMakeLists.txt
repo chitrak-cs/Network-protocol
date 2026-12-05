@@ -21,6 +21,13 @@ add_library(netproto_warnings INTERFACE)
 target_compile_options(netproto_warnings INTERFACE -Wall -Wextra -Wpedantic -Wshadow)
 if(NETPROTO_WERROR)
   target_compile_options(netproto_warnings INTERFACE -Werror)
+  if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    # GCC 12+ reports false positives from these two flow-sensitive checks when it
+    # inlines std::map / std::vector growth at -O2 (GCC bugs 105705, 106297). They
+    # stay visible as warnings but do not fail the build.
+    target_compile_options(netproto_warnings INTERFACE
+      -Wno-error=stringop-overflow -Wno-error=free-nonheap-object)
+  endif()
 endif()
 if(NETPROTO_SANITIZE)
   target_compile_options(netproto_warnings INTERFACE -fsanitize=address,undefined -fno-omit-frame-pointer)
