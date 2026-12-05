@@ -14,6 +14,7 @@
 #include "netproto/link/ethernet.hpp"
 #include "netproto/link/framing.hpp"
 #include "netproto/link/stp.hpp"
+#include <algorithm>
 
 using namespace netproto;
 using namespace netproto::link;

@@ -11,6 +11,7 @@
 #include "netproto/network/nat.hpp"
 
 #include <memory>
+#include <algorithm>
 
 namespace netproto::network {
 

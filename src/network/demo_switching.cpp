@@ -5,6 +5,7 @@
 #include "netproto/core/console.hpp"
 #include "netproto/network/demos.hpp"
 #include "netproto/network/switching.hpp"
+#include <algorithm>
 
 namespace netproto::network {
 

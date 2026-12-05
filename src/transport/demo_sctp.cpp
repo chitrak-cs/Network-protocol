@@ -9,6 +9,7 @@
 #include <cctype>
 #include <cstdlib>
 #include <sstream>
+#include <algorithm>
 
 namespace netproto::transport {
 

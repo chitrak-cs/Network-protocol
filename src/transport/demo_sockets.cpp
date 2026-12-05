@@ -5,6 +5,7 @@
 #include "netproto/core/console.hpp"
 #include "netproto/transport/demos.hpp"
 #include "netproto/transport/sockets.hpp"
+#include <algorithm>
 
 namespace netproto::transport {
 

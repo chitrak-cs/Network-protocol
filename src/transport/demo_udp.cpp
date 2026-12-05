@@ -7,6 +7,7 @@
 #include "netproto/transport/demos.hpp"
 #include "netproto/transport/ipv4_local.hpp"
 #include "netproto/transport/udp.hpp"
+#include <algorithm>
 
 namespace netproto::transport {
 

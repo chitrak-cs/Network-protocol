@@ -17,6 +17,7 @@
 #include <sys/time.h>
 #include <thread>
 #include <unistd.h>
+#include <algorithm>
 
 namespace netproto::transport {
 

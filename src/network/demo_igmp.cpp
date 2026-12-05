@@ -8,6 +8,7 @@
 #include "netproto/core/sim.hpp"
 #include "netproto/network/demos.hpp"
 #include "netproto/network/igmp.hpp"
+#include <algorithm>
 
 namespace netproto::network {
 
