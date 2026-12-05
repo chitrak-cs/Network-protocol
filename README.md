@@ -1,26 +1,74 @@
-# netproto: the Internet protocol stack in C++17
+<p align="center">
+  <img src="docs/img/banner.svg" alt="netproto: the Internet protocol stack in C++17" width="100%">
+</p>
 
-One command, `netproto`, with a runnable demo for each protocol in a Computer Networks course, from
-ALOHA on a shared medium up to HTTP. The code builds every protocol's real wire format byte by byte.
-It runs the protocol's state machine or algorithm on top of that format and shows what happens on the wire.
+<p align="center">
+  <a href="https://github.com/chitrak-cs/Network-protocol/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/chitrak-cs/Network-protocol/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="C++17" src="https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white">
+  <img alt="CMake" src="https://img.shields.io/badge/build-CMake-064F8C?logo=cmake&logoColor=white">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Linux-FCC624?logo=linux&logoColor=black">
+  <img alt="Demos" src="https://img.shields.io/badge/demos-46-7ee787">
+  <img alt="Dependencies" src="https://img.shields.io/badge/dependencies-none-success">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
 
-- **46 demos** across 6 layers: MAC, data link, network, routing, transport and application.
-- **Real where possible.** UDP, TCP sockets, DNS, HTTP, SMTP, POP3, FTP, Telnet and SNMP talk over real sockets on localhost.
-- **Simulated where the real thing needs root or radio hardware.** Wi-Fi, Bluetooth, Ethernet, ARP, IPv4, TCP-from-scratch and the routing protocols run on a discrete-event simulator. They write `.pcap` captures that open in Wireshark, so you can check every byte.
-- **No dependencies** beyond a C++17 compiler, CMake and POSIX sockets. Nothing needs root.
-- **Tested.** Every module has a unit-test suite that checks known-answer vectors from the RFCs, and a smoke test runs all 46 demos.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#protocols">Protocols</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#tests">Tests</a>
+</p>
 
+---
+
+**netproto** is one command with a runnable demo for each protocol in a Computer Networks course, from
+ALOHA on a shared medium up to HTTP. The code builds every protocol's real wire format byte by byte,
+runs the protocol's state machine or algorithm on top of it, and shows what happens on the wire.
+
+|  |  |
+|---|---|
+| 🧩 **46 demos, 6 layers** | MAC, data link, network, routing, transport and application |
+| 🔌 **Real where possible** | UDP, TCP sockets, DNS, HTTP, SMTP, POP3, FTP, Telnet and SNMP talk over real sockets on localhost |
+| 🧪 **Simulated where the real thing needs root or radio hardware** | Wi-Fi, Bluetooth, Ethernet, ARP, IPv4, TCP-from-scratch and routing run on a discrete-event simulator |
+| 🦈 **Wireshark-ready** | Simulated traffic is written to `.pcap` files, so every byte can be checked |
+| 📦 **Zero dependencies** | A C++17 compiler, CMake and POSIX sockets. Nothing needs root |
+| ✅ **Tested** | 142 unit tests with RFC known-answer vectors, plus a smoke test that runs all 46 demos, on GCC and Clang, with and without sanitizers |
+
+## Quick start
+
+```bash
+git clone https://github.com/chitrak-cs/Network-protocol.git
+cd Network-protocol
+cmake -S . -B build && cmake --build build -j
+./build/netproto list
 ```
-                 +------------------------------------------------------------+
-  CLI            |  netproto list | netproto help <demo> | netproto <demo> ... |
-                 +------------------------------------------------------------+
-  modules        |  mac | link | network | routing | transport | app         |
-                 |  (each is its own library and depends only on core)        |
-                 +------------------------------------------------------------+
-  core           |  ByteWriter/Reader  checksum  pcap  console  rng           |
-                 |  discrete-event Simulator   args   demo registry           |
-                 +------------------------------------------------------------+
-```
+
+## Screenshots
+
+<p align="center"><img src="docs/img/tcp.svg" alt="TCP from scratch: state machine, fast retransmit and the Reno congestion-window sawtooth" width="720"></p>
+<p align="center"><sub><b>TCP from scratch</b>: handshake, state transitions, fast retransmit after 3 duplicate ACKs, and the Reno congestion-window sawtooth</sub></p>
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/aloha.svg" alt="ALOHA throughput vs the textbook formula"><br><sub><b>ALOHA</b>: simulation vs G·e<sup>-2G</sup> and G·e<sup>-G</sup></sub></td>
+<td width="50%"><img src="docs/img/csmaca.svg" alt="CSMA/CA with and without RTS/CTS"><br><sub><b>CSMA/CA</b>: RTS/CTS rescues hidden terminals</sub></td>
+</tr>
+<tr>
+<td><img src="docs/img/stp.svg" alt="Spanning tree port roles"><br><sub><b>Spanning Tree</b>: root election and the blocked redundant link</sub></td>
+<td><img src="docs/img/dns.svg" alt="DNS query and hex dump"><br><sub><b>DNS</b>: real UDP query to a mini authoritative server, with name compression in the hex dump</sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>More screenshots</b>: demo list, VLSM subnetting, HTTP/1.1, count-to-infinity</summary>
+
+<p align="center"><img src="docs/img/list.svg" alt="netproto list" width="900"></p>
+<p align="center"><img src="docs/img/subnet.svg" alt="VLSM subnetting" width="900"></p>
+<p align="center"><img src="docs/img/http.svg" alt="HTTP/1.1 dialogue" width="760"></p>
+<p align="center"><img src="docs/img/dv.svg" alt="Distance vector count-to-infinity" width="740"></p>
+
+</details>
 
 ## Build
 
@@ -103,41 +151,11 @@ Each module has detailed notes with sample output: [MAC](docs/mac.md), [link](do
 ./build/netproto aloha                           # simulation vs the textbook curves
 ./build/netproto csmaca                          # with vs without RTS/CTS, incl. hidden terminals
 ./build/netproto stp --topo mesh --fail 0        # watch the tree reconverge after a link fails
-./build/netproto dv --break B-C                  # count-to-infinity ...
-./build/netproto dv --break B-C --poison-reverse #   ... and the fix
+./build/netproto dv --topology line --break B-C                   # count-to-infinity ...
+./build/netproto dv --topology line --break B-C --poison-reverse  #   ... and the fix
 ./build/netproto subnet --network 192.168.10.0/24 --hosts 60,30,12,2
 ./build/netproto tcp --loss 0.05 --trace         # every segment, retransmissions and cwnd
 ./build/netproto pop3                            # SMTP delivers, POP3 retrieves the same mail
-```
-
-### Sample: TCP from scratch, 300 kB over a 10 Mbit/s link with 2% loss
-
-```
-  final states ......... client CLOSED, server CLOSED
-  goodput .............. 2.85 Mbit/s of 10.0
-  retransmissions ...... 4 (3 fast retransmits, 1 timeouts)
-  peak cwnd ............ 44530 bytes
-
-== Congestion window ==
-    30 |                   ###
-       |                #  ###                     ##
-       |               ## ####                 ######
-       |            ##########       ################
-       |            #################################       ############
-       |         #######################################################
-       |   #############################################################
-       +----------------------------------------------------------------
-```
-
-The sawtooth is Reno at work. cwnd doubles each round trip in slow start and halves after fast retransmit (3 duplicate ACKs). After the timeout it falls back to one segment.
-
-### Sample: slotted vs pure ALOHA
-
-```
-  G     pure sim  pure G e^-2G  slotted sim  slotted G e^-G
-  0.50  0.187     0.184         0.306        0.303
-  1.00  0.131     0.135         0.366        0.368
-  2.00  0.037     0.037         0.270        0.271
 ```
 
 ## Tests
@@ -157,7 +175,29 @@ CRC32c = 0xE3069283, and the RFC 1071 checksum example. They also cover:
 
 Optional build flags: `-DNETPROTO_WERROR=ON` (warnings are errors) and `-DNETPROTO_SANITIZE=ON` (ASan + UBSan).
 
-## Layout
+## Architecture
+
+```
+                 +------------------------------------------------------------+
+  CLI            |  netproto list | netproto help <demo> | netproto <demo> ... |
+                 +------------------------------------------------------------+
+  modules        |  mac | link | network | routing | transport | app         |
+                 |  (each is its own library and depends only on core)        |
+                 +------------------------------------------------------------+
+  core           |  ByteWriter/Reader  checksum  pcap  console  rng           |
+                 |  discrete-event Simulator   args   demo registry           |
+                 +------------------------------------------------------------+
+```
+
+- **Wire formats** are built with `ByteWriter` and parsed with `ByteReader` in explicit network byte
+  order. Structs are never cast onto buffers, so there are no padding or endianness surprises.
+- **The simulator** is a priority queue of timed events with a deterministic tie-break. Shared
+  media, links, retransmission timers and routers are all `schedule()` calls, and `--seed` makes
+  every run repeatable.
+- **Each layer is a separate static library** that depends only on `core`. Demos register
+  themselves with the CLI from `src/<layer>/register.cpp`.
+
+### Layout
 
 ```
 include/netproto/core/     byte buffers, checksum, pcap, console, rng, simulator, args, registry
@@ -167,6 +207,7 @@ src/main.cpp               the netproto CLI
 tests/                     test.hpp (a small test framework) and test_<layer>.cpp
 docs/                      notes per layer with sample output
 scripts/run_all_demos.sh   smoke test
+scripts/ansi2svg.py        renders coloured demo output to the SVG screenshots in docs/img/
 plan.md                    the design plan and task checklist the project was built from
 ```
 

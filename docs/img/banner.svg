@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#1b2433"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#56d4dd"/>
+      <stop offset="1" stop-color="#79c0ff"/>
+    </linearGradient>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace; }
+  </style>
+  <rect width="960" height="300" rx="14" fill="url(#bg)"/>
+
+  <text x="48" y="92" font-size="56" font-weight="700" fill="url(#title)" class="mono">netproto</text>
+  <text x="50" y="130" font-size="20" fill="#c9d1d9">The Internet protocol stack in C++17</text>
+  <text x="50" y="160" font-size="15" fill="#8b949e">46 runnable demos · from ALOHA to HTTP · real sockets + a</text>
+  <text x="50" y="180" font-size="15" fill="#8b949e">discrete-event simulator · Wireshark-ready .pcap captures</text>
+  <text x="50" y="240" font-size="14" fill="#7ee787" class="mono">$ ./netproto tcp --loss 0.05 --trace</text>
+
+  <!-- protocol stack -->
+  <g font-size="14" font-weight="600">
+    <rect x="560" y="28"  width="352" height="36" rx="7" fill="#d2a8ff" fill-opacity="0.18" stroke="#d2a8ff"/>
+    <text x="576" y="51" fill="#d2a8ff">Application</text>
+    <text x="896" y="51" fill="#c9d1d9" font-weight="400" font-size="12" text-anchor="end">DNS · HTTP · SMTP · FTP · SNMP</text>
+
+    <rect x="560" y="70"  width="352" height="36" rx="7" fill="#79c0ff" fill-opacity="0.18" stroke="#79c0ff"/>
+    <text x="576" y="93" fill="#79c0ff">Transport</text>
+    <text x="896" y="93" fill="#c9d1d9" font-weight="400" font-size="12" text-anchor="end">TCP from scratch · UDP · SCTP</text>
+
+    <rect x="560" y="112" width="352" height="36" rx="7" fill="#56d4dd" fill-opacity="0.18" stroke="#56d4dd"/>
+    <text x="576" y="135" fill="#56d4dd">Routing</text>
+    <text x="896" y="135" fill="#c9d1d9" font-weight="400" font-size="12" text-anchor="end">DV · LS · RIP · OSPF · BGP · EIGRP</text>
+
+    <rect x="560" y="154" width="352" height="36" rx="7" fill="#7ee787" fill-opacity="0.18" stroke="#7ee787"/>
+    <text x="576" y="177" fill="#7ee787">Network</text>
+    <text x="896" y="177" fill="#c9d1d9" font-weight="400" font-size="12" text-anchor="end">IPv4 · IPv6 · ICMP · NAT · DHCP</text>
+
+    <rect x="560" y="196" width="352" height="36" rx="7" fill="#e3b341" fill-opacity="0.18" stroke="#e3b341"/>
+    <text x="576" y="219" fill="#e3b341">Data link</text>
+    <text x="896" y="219" fill="#c9d1d9" font-weight="400" font-size="12" text-anchor="end">CRC · ARQ · Ethernet · ARP · STP</text>
+
+    <rect x="560" y="238" width="352" height="36" rx="7" fill="#ff7b72" fill-opacity="0.18" stroke="#ff7b72"/>
+    <text x="576" y="261" fill="#ff7b72">MAC</text>
+    <text x="896" y="261" fill="#c9d1d9" font-weight="400" font-size="12" text-anchor="end">ALOHA · CSMA/CD · CSMA/CA · CDMA</text>
+  </g>
+</svg>

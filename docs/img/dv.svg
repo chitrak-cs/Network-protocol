@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="758" height="1696" viewBox="0 0 758 1696">
+<style>text{font-family:'JetBrains Mono','Fira Code','DejaVu Sans Mono',Menlo,Consolas,monospace;font-size:14px;white-space:pre}</style>
+<rect width="758" height="1696" rx="10" fill="#0d1117"/>
+<rect width="758" height="32" rx="10" fill="#161b22"/>
+<rect y="22" width="758" height="10" fill="#161b22"/>
+<circle cx="20" cy="16" r="6" fill="#ff5f56"/>
+<circle cx="40" cy="16" r="6" fill="#ffbd2e"/>
+<circle cx="60" cy="16" r="6" fill="#27c93f"/>
+<text x="379.0" y="21" fill="#8b949e" text-anchor="middle" font-size="13">netproto dv --topology line --break B-C   (count-to-infinity)</text>
+<text x="18" y="77" xml:space="preserve"><tspan fill="#56d4dd" font-weight="bold">== Distance vector routing (Bellman-Ford), mode: plain ==</tspan></text>
+<text x="18" y="96" xml:space="preserve"><tspan fill="#c9d1d9">Routers: 3, links: 2, infinity = 16</tspan></text>
+<text x="18" y="134" xml:space="preserve"><tspan fill="#c9d1d9">Initial tables (each router knows only its neighbours):</tspan></text>
+<text x="18" y="153" xml:space="preserve"><tspan fill="#c9d1d9" font-weight="bold">  router  to A     to B     to C</tspan></text>
+<text x="18" y="172" xml:space="preserve"><tspan fill="#c9d1d9">  ------  -------  -------  -------</tspan></text>
+<text x="18" y="191" xml:space="preserve"><tspan fill="#c9d1d9">  A       -        1 via B  inf</tspan></text>
+<text x="18" y="210" xml:space="preserve"><tspan fill="#c9d1d9">  B       1 via A  -        1 via C</tspan></text>
+<text x="18" y="229" xml:space="preserve"><tspan fill="#c9d1d9">  C       inf      1 via B  -</tspan></text>
+<text x="18" y="267" xml:space="preserve"><tspan fill="#c9d1d9">After round 1:</tspan></text>
+<text x="18" y="286" xml:space="preserve"><tspan fill="#c9d1d9" font-weight="bold">  router  to A     to B     to C</tspan></text>
+<text x="18" y="305" xml:space="preserve"><tspan fill="#c9d1d9">  ------  -------  -------  -------</tspan></text>
+<text x="18" y="324" xml:space="preserve"><tspan fill="#c9d1d9">  A       -        1 via B  2 via B</tspan></text>
+<text x="18" y="343" xml:space="preserve"><tspan fill="#c9d1d9">  B       1 via A  -        1 via C</tspan></text>
+<text x="18" y="362" xml:space="preserve"><tspan fill="#c9d1d9">  C       2 via B  1 via B  -</tspan></text>
+<text x="18" y="400" xml:space="preserve"><tspan fill="#7ee787">Converged after 1 rounds with changes.</tspan></text>
+<text x="18" y="419" xml:space="preserve"><tspan fill="#c9d1d9">Costs agree with Dijkstra on every pair: yes</tspan></text>
+<text x="18" y="457" xml:space="preserve"><tspan fill="#56d4dd" font-weight="bold">== Link B-C fails ==</tspan></text>
+<text x="18" y="476" xml:space="preserve"><tspan fill="#c9d1d9" font-weight="bold">  router  to A     to B     to C</tspan></text>
+<text x="18" y="495" xml:space="preserve"><tspan fill="#c9d1d9">  ------  -------  -------  -------</tspan></text>
+<text x="18" y="514" xml:space="preserve"><tspan fill="#c9d1d9">  A       -        1 via B  2 via B</tspan></text>
+<text x="18" y="533" xml:space="preserve"><tspan fill="#c9d1d9">  B       1 via A  -        inf</tspan></text>
+<text x="18" y="552" xml:space="preserve"><tspan fill="#c9d1d9">  C       inf      inf      -</tspan></text>
+<text x="18" y="590" xml:space="preserve"><tspan fill="#c9d1d9">After round 1:</tspan></text>
+<text x="18" y="609" xml:space="preserve"><tspan fill="#c9d1d9" font-weight="bold">  router  to A     to B     to C</tspan></text>
+<text x="18" y="628" xml:space="preserve"><tspan fill="#c9d1d9">  ------  -------  -------  -------</tspan></text>
+<text x="18" y="647" xml:space="preserve"><tspan fill="#c9d1d9">  A       -        1 via B  4 via B</tspan></text>
+<text x="18" y="666" xml:space="preserve"><tspan fill="#c9d1d9">  B       1 via A  -        3 via A</tspan></text>
+<text x="18" y="685" xml:space="preserve"><tspan fill="#c9d1d9">  C       inf      inf      -</tspan></text>
+<text x="18" y="723" xml:space="preserve"><tspan fill="#c9d1d9">After round 2:</tspan></text>
+<text x="18" y="742" xml:space="preserve"><tspan fill="#c9d1d9" font-weight="bold">  router  to A     to B     to C</tspan></text>
+<text x="18" y="761" xml:space="preserve"><tspan fill="#c9d1d9">  ------  -------  -------  -------</tspan></text>
+<text x="18" y="780" xml:space="preserve"><tspan fill="#c9d1d9">  A       -        1 via B  6 via B</tspan></text>
+<text x="18" y="799" xml:space="preserve"><tspan fill="#c9d1d9">  B       1 via A  -        5 via A</tspan></text>
+<text x="18" y="818" xml:space="preserve"><tspan fill="#c9d1d9">  C       inf      inf      -</tspan></text>
+<text x="18" y="856" xml:space="preserve"><tspan fill="#c9d1d9">After round 3:</tspan></text>
+<text x="18" y="875" xml:space="preserve"><tspan fill="#c9d1d9" font-weight="bold">  router  to A     to B     to C</tspan></text>
+<text x="18" y="894" xml:space="preserve"><tspan fill="#c9d1d9">  ------  -------  -------  -------</tspan></text>
+<text x="18" y="913" xml:space="preserve"><tspan fill="#c9d1d9">  A       -        1 via B  8 via B</tspan></text>
+<text x="18" y="932" xml:space="preserve"><tspan fill="#c9d1d9">  B       1 via A  -        7 via A</tspan></text>
+<text x="18" y="951" xml:space="preserve"><tspan fill="#c9d1d9">  C       inf      inf      -</tspan></text>
+<text x="18" y="989" xml:space="preserve"><tspan fill="#c9d1d9">After round 4:</tspan></text>
+<text x="18" y="1008" xml:space="preserve"><tspan fill="#c9d1d9" font-weight="bold">  router  to A     to B     to C</tspan></text>
+<text x="18" y="1027" xml:space="preserve"><tspan fill="#c9d1d9">  ------  -------  -------  --------</tspan></text>
+<text x="18" y="1046" xml:space="preserve"><tspan fill="#c9d1d9">  A       -        1 via B  10 via B</tspan></text>
+<text x="18" y="1065" xml:space="preserve"><tspan fill="#c9d1d9">  B       1 via A  -        9 via A</tspan></text>
+<text x="18" y="1084" xml:space="preserve"><tspan fill="#c9d1d9">  C       inf      inf      -</tspan></text>
+<text x="18" y="1122" xml:space="preserve"><tspan fill="#c9d1d9">After round 5:</tspan></text>
+<text x="18" y="1141" xml:space="preserve"><tspan fill="#c9d1d9" font-weight="bold">  router  to A     to B     to C</tspan></text>
+<text x="18" y="1160" xml:space="preserve"><tspan fill="#c9d1d9">  ------  -------  -------  --------</tspan></text>
+<text x="18" y="1179" xml:space="preserve"><tspan fill="#c9d1d9">  A       -        1 via B  12 via B</tspan></text>
+<text x="18" y="1198" xml:space="preserve"><tspan fill="#c9d1d9">  B       1 via A  -        11 via A</tspan></text>
+<text x="18" y="1217" xml:space="preserve"><tspan fill="#c9d1d9">  C       inf      inf      -</tspan></text>
+<text x="18" y="1255" xml:space="preserve"><tspan fill="#c9d1d9">After round 6:</tspan></text>
+<text x="18" y="1274" xml:space="preserve"><tspan fill="#c9d1d9" font-weight="bold">  router  to A     to B     to C</tspan></text>
+<text x="18" y="1293" xml:space="preserve"><tspan fill="#c9d1d9">  ------  -------  -------  --------</tspan></text>
+<text x="18" y="1312" xml:space="preserve"><tspan fill="#c9d1d9">  A       -        1 via B  14 via B</tspan></text>
+<text x="18" y="1331" xml:space="preserve"><tspan fill="#c9d1d9">  B       1 via A  -        13 via A</tspan></text>
+<text x="18" y="1350" xml:space="preserve"><tspan fill="#c9d1d9">  C       inf      inf      -</tspan></text>
+<text x="18" y="1388" xml:space="preserve"><tspan fill="#c9d1d9">After round 7:</tspan></text>
+<text x="18" y="1407" xml:space="preserve"><tspan fill="#c9d1d9" font-weight="bold">  router  to A     to B     to C</tspan></text>
+<text x="18" y="1426" xml:space="preserve"><tspan fill="#c9d1d9">  ------  -------  -------  --------</tspan></text>
+<text x="18" y="1445" xml:space="preserve"><tspan fill="#c9d1d9">  A       -        1 via B  inf</tspan></text>
+<text x="18" y="1464" xml:space="preserve"><tspan fill="#c9d1d9">  B       1 via A  -        15 via A</tspan></text>
+<text x="18" y="1483" xml:space="preserve"><tspan fill="#c9d1d9">  C       inf      inf      -</tspan></text>
+<text x="18" y="1521" xml:space="preserve"><tspan fill="#c9d1d9">After round 8:</tspan></text>
+<text x="18" y="1540" xml:space="preserve"><tspan fill="#c9d1d9" font-weight="bold">  router  to A     to B     to C</tspan></text>
+<text x="18" y="1559" xml:space="preserve"><tspan fill="#c9d1d9">  ------  -------  -------  ----</tspan></text>
+<text x="18" y="1578" xml:space="preserve"><tspan fill="#c9d1d9">  A       -        1 via B  inf</tspan></text>
+<text x="18" y="1597" xml:space="preserve"><tspan fill="#c9d1d9">  B       1 via A  -        inf</tspan></text>
+<text x="18" y="1616" xml:space="preserve"><tspan fill="#c9d1d9">  C       inf      inf      -</tspan></text>
+<text x="18" y="1654" xml:space="preserve"><tspan fill="#e3b341">Count-to-infinity: took 8 rounds; costs for unreachable destinations climbed up to 16.</tspan></text>
+<text x="18" y="1673" xml:space="preserve"><tspan fill="#c9d1d9">Try again with --split-horizon or --poison-reverse.</tspan></text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="822" viewBox="0 0 800 822">
+<style>text{font-family:'JetBrains Mono','Fira Code','DejaVu Sans Mono',Menlo,Consolas,monospace;font-size:14px;white-space:pre}</style>
+<rect width="800" height="822" rx="10" fill="#0d1117"/>
+<rect width="800" height="32" rx="10" fill="#161b22"/>
+<rect y="22" width="800" height="10" fill="#161b22"/>
+<circle cx="20" cy="16" r="6" fill="#ff5f56"/>
+<circle cx="40" cy="16" r="6" fill="#ffbd2e"/>
+<circle cx="60" cy="16" r="6" fill="#27c93f"/>
+<text x="400.0" y="21" fill="#8b949e" text-anchor="middle" font-size="13">netproto http</text>
+<text x="18" y="77" xml:space="preserve"><tspan fill="#56d4dd" font-weight="bold">== HTTP/1.1 (RFC 9112) ==</tspan></text>
+<text x="18" y="96" xml:space="preserve"><tspan fill="#c9d1d9" opacity="0.6">   # server on 127.0.0.1:36637 (in-memory pages)</tspan></text>
+<text x="18" y="134" xml:space="preserve"><tspan fill="#c9d1d9" opacity="0.6">   # GET a page (one persistent connection for all requests)</tspan></text>
+<text x="18" y="153" xml:space="preserve"><tspan fill="#7ee787" font-weight="bold">C:</tspan><tspan fill="#c9d1d9"> GET / HTTP/1.1</tspan></text>
+<text x="18" y="172" xml:space="preserve"><tspan fill="#7ee787" font-weight="bold">C:</tspan><tspan fill="#c9d1d9"> Host: 127.0.0.1:36637</tspan></text>
+<text x="18" y="191" xml:space="preserve"><tspan fill="#7ee787" font-weight="bold">C:</tspan><tspan fill="#c9d1d9"> User-Agent: netproto-client/1.0</tspan></text>
+<text x="18" y="210" xml:space="preserve"><tspan fill="#7ee787" font-weight="bold">C:</tspan><tspan fill="#c9d1d9"> Accept: */*</tspan></text>
+<text x="18" y="229" xml:space="preserve"><tspan fill="#c9d1d9" opacity="0.6">   # server: GET / -&gt; 200, 153-byte body, connection kept open</tspan></text>
+<text x="18" y="248" xml:space="preserve"><tspan fill="#e3b341" font-weight="bold">S:</tspan><tspan fill="#c9d1d9"> HTTP/1.1 200 OK</tspan></text>
+<text x="18" y="267" xml:space="preserve"><tspan fill="#e3b341" font-weight="bold">S:</tspan><tspan fill="#c9d1d9"> Date: Sat, 05 Dec 2026 12:46:14 GMT</tspan></text>
+<text x="18" y="286" xml:space="preserve"><tspan fill="#e3b341" font-weight="bold">S:</tspan><tspan fill="#c9d1d9"> Server: netproto/1.0</tspan></text>
+<text x="18" y="305" xml:space="preserve"><tspan fill="#e3b341" font-weight="bold">S:</tspan><tspan fill="#c9d1d9"> Content-Type: text/html; charset=utf-8</tspan></text>
+<text x="18" y="324" xml:space="preserve"><tspan fill="#e3b341" font-weight="bold">S:</tspan><tspan fill="#c9d1d9"> Content-Length: 153</tspan></text>
+<text x="18" y="343" xml:space="preserve"><tspan fill="#e3b341" font-weight="bold">S:</tspan><tspan fill="#c9d1d9"> Connection: keep-alive</tspan></text>
+<text x="18" y="362" xml:space="preserve"><tspan fill="#c9d1d9" opacity="0.6">   [body] &lt;!doctype html&gt;</tspan></text>
+<text x="18" y="400" xml:space="preserve"><tspan fill="#c9d1d9" opacity="0.6">   # HEAD: same headers, no body</tspan></text>
+<text x="18" y="419" xml:space="preserve"><tspan fill="#7ee787" font-weight="bold">C:</tspan><tspan fill="#c9d1d9"> HEAD /hello.txt HTTP/1.1</tspan></text>
+<text x="18" y="438" xml:space="preserve"><tspan fill="#7ee787" font-weight="bold">C:</tspan><tspan fill="#c9d1d9"> Host: 127.0.0.1:36637</tspan></text>
+<text x="18" y="457" xml:space="preserve"><tspan fill="#7ee787" font-weight="bold">C:</tspan><tspan fill="#c9d1d9"> User-Agent: netproto-client/1.0</tspan></text>
+<text x="18" y="476" xml:space="preserve"><tspan fill="#7ee787" font-weight="bold">C:</tspan><tspan fill="#c9d1d9"> Accept: */*</tspan></text>
+<text x="18" y="495" xml:space="preserve"><tspan fill="#c9d1d9" opacity="0.6">   # server: HEAD /hello.txt -&gt; 200, 13-byte body (not sent for HEAD), connection kept open</tspan></text>
+<text x="18" y="514" xml:space="preserve"><tspan fill="#e3b341" font-weight="bold">S:</tspan><tspan fill="#c9d1d9"> HTTP/1.1 200 OK</tspan></text>
+<text x="18" y="533" xml:space="preserve"><tspan fill="#e3b341" font-weight="bold">S:</tspan><tspan fill="#c9d1d9"> Date: Sat, 05 Dec 2026 12:46:14 GMT</tspan></text>
+<text x="18" y="552" xml:space="preserve"><tspan fill="#e3b341" font-weight="bold">S:</tspan><tspan fill="#c9d1d9"> Server: netproto/1.0</tspan></text>
+<text x="18" y="571" xml:space="preserve"><tspan fill="#e3b341" font-weight="bold">S:</tspan><tspan fill="#c9d1d9"> Content-Type: text/plain; charset=utf-8</tspan></text>
+<text x="18" y="590" xml:space="preserve"><tspan fill="#e3b341" font-weight="bold">S:</tspan><tspan fill="#c9d1d9"> Content-Length: 13</tspan></text>
+<text x="18" y="609" xml:space="preserve"><tspan fill="#e3b341" font-weight="bold">S:</tspan><tspan fill="#c9d1d9"> Connection: keep-alive</tspan></text>
+<text x="18" y="647" xml:space="preserve"><tspan fill="#c9d1d9" opacity="0.6">   # GET a missing resource</tspan></text>
+<text x="18" y="666" xml:space="preserve"><tspan fill="#7ee787" font-weight="bold">C:</tspan><tspan fill="#c9d1d9"> GET /missing.html HTTP/1.1</tspan></text>
+<text x="18" y="685" xml:space="preserve"><tspan fill="#7ee787" font-weight="bold">C:</tspan><tspan fill="#c9d1d9"> Host: 127.0.0.1:36637</tspan></text>
+<text x="18" y="704" xml:space="preserve"><tspan fill="#7ee787" font-weight="bold">C:</tspan><tspan fill="#c9d1d9"> User-Agent: netproto-client/1.0</tspan></text>
+<text x="18" y="723" xml:space="preserve"><tspan fill="#7ee787" font-weight="bold">C:</tspan><tspan fill="#c9d1d9"> Accept: */*</tspan></text>
+<text x="18" y="742" xml:space="preserve"><tspan fill="#c9d1d9" opacity="0.6">   # server: GET /missing.html -&gt; 404, 14-byte body, connection kept open</tspan></text>
+<text x="18" y="761" xml:space="preserve"><tspan fill="#e3b341" font-weight="bold">S:</tspan><tspan fill="#c9d1d9"> HTTP/1.1 404 Not Found</tspan></text>
+<text x="18" y="780" xml:space="preserve"><tspan fill="#e3b341" font-weight="bold">S:</tspan><tspan fill="#c9d1d9"> Date: Sat, 05 Dec 2026 12:46:14 GMT</tspan></text>
+<text x="18" y="799" xml:space="preserve"><tspan fill="#e3b341" font-weight="bold">S:</tspan><tspan fill="#c9d1d9"> Server: netproto/1.0</tspan></text>
+</svg>

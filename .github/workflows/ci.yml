@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    name: ${{ matrix.compiler }} ${{ matrix.flags }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - compiler: g++
+            flags: ""
+          - compiler: clang++
+            flags: ""
+          - compiler: g++
+            flags: "-DNETPROTO_SANITIZE=ON -DCMAKE_BUILD_TYPE=Debug"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DNETPROTO_WERROR=ON -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} ${{ matrix.flags }}
+      - name: Build
+        run: cmake --build build -j
+      - name: Test (unit tests + every demo)
+        run: ctest --test-dir build --output-on-failure
