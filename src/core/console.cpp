@@ -56,17 +56,33 @@ void kv(const std::string& key, const std::string& value, int width) {
     sayln(color::DIM + k + color::RESET + " " + value);
 }
 
+namespace {
+// Printed width of a cell: ANSI colour sequences take no columns, and UTF-8
+// continuation bytes do not start a new character.
+size_t visible_width(const std::string& s) {
+    size_t n = 0;
+    for (size_t i = 0; i < s.size(); ++i) {
+        if (s[i] == '\033') {
+            while (i < s.size() && s[i] != 'm') ++i;
+            continue;
+        }
+        if ((static_cast<unsigned char>(s[i]) & 0xC0) != 0x80) ++n;
+    }
+    return n;
+}
+} // namespace
+
 std::string Table::str() const {
     std::vector<size_t> w(headers_.size(), 0);
-    for (size_t i = 0; i < headers_.size(); ++i) w[i] = headers_[i].size();
+    for (size_t i = 0; i < headers_.size(); ++i) w[i] = visible_width(headers_[i]);
     for (const auto& r : rows_)
-        for (size_t i = 0; i < r.size() && i < w.size(); ++i) w[i] = std::max(w[i], r[i].size());
+        for (size_t i = 0; i < r.size() && i < w.size(); ++i) w[i] = std::max(w[i], visible_width(r[i]));
 
     auto line = [&](const std::vector<std::string>& cells) {
         std::string s = "  ";
         for (size_t i = 0; i < w.size(); ++i) {
             std::string c = i < cells.size() ? cells[i] : "";
-            s += c + std::string(w[i] - c.size() + 2, ' ');
+            s += c + std::string(w[i] - visible_width(c) + 2, ' ');
         }
         while (!s.empty() && s.back() == ' ') s.pop_back();
         return s + "\n";

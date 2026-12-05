@@ -81,8 +81,8 @@ void OspfNetwork::send_hello(int r) {
     for (auto& [n, st] : rs_[size_t(r)].nbr) {
         (void)st;
         if (!link_up(r, n)) continue;
-        sim_.schedule(0.01, [this, n, h] {
-            if (rs_[size_t(n)].booted) on_hello(n, h);
+        sim_.schedule(0.01, [this, to = n, h] {
+            if (rs_[size_t(to)].booted) on_hello(to, h);
         });
     }
 }

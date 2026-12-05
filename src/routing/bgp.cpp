@@ -159,7 +159,7 @@ void BgpNetwork::advertise(int node, const std::string& prefix) {
         BgpUpdate u;
         if (!sp_[size_t(node)].export_to(asns_[size_t(nb)], prefix, u)) continue;
         ++updates_;
-        sim_.schedule(0.1, [this, nb, node, u] { deliver(nb, node, u); });
+        sim_.schedule(0.1, [this, to = nb, node, u] { deliver(to, node, u); });
     }
 }
 

@@ -284,7 +284,7 @@ void RipSim::send_update(int r, bool triggered) {
         for (const RipMessage& m : nodes_[size_t(r)]->make_response(nb, triggered)) {
             Bytes wire = m.encode();
             ++datagrams_;
-            sim_.schedule(0.01, [this, nb, r, wire] { deliver(nb, r, wire); });
+            sim_.schedule(0.01, [this, to = nb, r, wire] { deliver(to, r, wire); });
         }
     }
     nodes_[size_t(r)]->clear_changed();

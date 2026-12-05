@@ -67,7 +67,7 @@ void LsNetwork::flood(int r, const Lsa& lsa, int except) {
         (void)c;
         if (nb == except) continue;
         ++messages_;
-        sim_.schedule(0.01, [this, nb, r, lsa] { receive(nb, r, lsa); });
+        sim_.schedule(0.01, [this, to = nb, r, lsa] { receive(to, r, lsa); });
     }
 }
 

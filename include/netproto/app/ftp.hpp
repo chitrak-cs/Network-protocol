@@ -55,7 +55,7 @@ public:
 private:
     bool open_data(std::string verb_line, Socket& data, int expect_code);
     int read_reply(std::string* text);
-    bool verbose_;
+    [[maybe_unused]] bool verbose_;   // kept for API symmetry; the server prints the dialogue
     Socket ctl_;
     std::unique_ptr<LineReader> rd_;
 };
