@@ -364,7 +364,7 @@ int demo_channelization(const Args& a) {
         sayln(color::BOLD + "Error rate vs channel noise (Gaussian sigma on the summed signal, 2000 bits per station)" + color::RESET);
         Table e({"sigma", "symbol error rate"});
         for (double sg : {0.0, 0.5, 1.0, 2.0, 3.0}) {
-            std::normal_distribution<double> nd(0.0, sg);
+            std::normal_distribution<double> nd(0.0, sg > 0 ? sg : 1.0);   // sigma must be > 0; unused when sg == 0
             int bad = 0, total = 0;
             std::vector<int> big;
             for (int i = 0; i < 2000; ++i) big.push_back(rng.int_in(0, 1));

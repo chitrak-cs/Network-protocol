@@ -24,6 +24,7 @@ if(NETPROTO_WERROR)
 endif()
 if(NETPROTO_SANITIZE)
   target_compile_options(netproto_warnings INTERFACE -fsanitize=address,undefined -fno-omit-frame-pointer)
+  target_compile_definitions(netproto_warnings INTERFACE _GLIBCXX_ASSERTIONS)
   target_link_options(netproto_warnings INTERFACE -fsanitize=address,undefined)
 endif()
 
